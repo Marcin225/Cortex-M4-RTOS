@@ -22,6 +22,9 @@ add_executable(rtos_tests
     unit/test_tick_overflow.c
     unit/test_main.c
     unit/test_scheduler.c
+    unit/test_semaphore.c
+    unit/test_queue.c
+    unit/test_mutex.c
 
     support/rtos_assert_stub.c
     support/port_stub.c
@@ -29,6 +32,9 @@ add_executable(rtos_tests
     ../RTOS/kernel/scheduler.c
     ../RTOS/kernel/list.c
     ../RTOS/kernel/task.c
+    ../RTOS/kernel/semaphore.c
+    ../RTOS/kernel/queue.c
+    ../RTOS/kernel/mutex.c
 )
 
 target_include_directories(rtos_tests PRIVATE

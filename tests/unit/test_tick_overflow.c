@@ -1,3 +1,9 @@
+
+// *********************************************************************
+// Tests verify normal tick increments, wrap-around at UINT32_MAX,
+// and delayed/overflow list swapping when the tick counter overflows
+// *********************************************************************
+
 #include "unity.h"
 #include "scheduler.h"
 #include "list.h"
