@@ -1,3 +1,9 @@
+
+// ************************************************************************************
+// Tests verify list initialization, insertion at the end, ordering by tick count,
+// removal of first/middle/last elements, equal-tick ordering, and currentNode updates
+// ************************************************************************************
+
 #include "unity.h"
 #include "list.h"
 #include <stdint.h>

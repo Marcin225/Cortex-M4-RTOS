@@ -30,6 +30,26 @@ void test_scheduler_should_not_select_lower_priority_thread_while_higher_is_read
 void test_scheduler_should_round_robin_threads_with_same_priority(void);
 void test_delay_should_not_wake_thread_before_requested_ticks(void);
 
+// *********** SEMAPHORE TESTS ***********
+
+void test_semaphore_take_should_block_thread_when_count_is_zero(void);
+void test_semaphore_give_should_wake_highest_priority_waiter_without_incrementing_count(void);
+void test_semaphore_equal_priority_waiters_should_be_woken_in_fifo_order(void);
+void test_counting_semaphore_should_not_exceed_max_count(void);
+
+// *********** QUEUE TESTS ***********
+
+void test_queue_should_preserve_fifo_order_after_buffer_wraparound(void);
+void test_queue_put_should_wake_only_highest_priority_reader(void);
+void test_queue_get_should_wake_only_highest_priority_writer(void);
+
+// *********** MUTEX TESTS ***********
+
+void test_mutex_take_should_apply_priority_inheritance_and_block_waiter(void);
+void test_mutex_give_should_handoff_to_highest_priority_waiter_and_restore_owner_priority(void);
+void test_mutex_priority_inheritance_should_reorder_blocked_owner_wait_list(void);
+void test_mutex_should_restore_base_priority_only_after_last_mutex_is_released(void);
+
 void setUp(void) {
     
 }
@@ -69,6 +89,26 @@ int main(void) {
     RUN_TEST(test_scheduler_should_not_select_lower_priority_thread_while_higher_is_ready);
     RUN_TEST(test_scheduler_should_round_robin_threads_with_same_priority);
     RUN_TEST(test_delay_should_not_wake_thread_before_requested_ticks);
+
+    // *********** SEMAPHORE TESTS ***********
+
+    RUN_TEST(test_semaphore_take_should_block_thread_when_count_is_zero);
+    RUN_TEST(test_semaphore_give_should_wake_highest_priority_waiter_without_incrementing_count);
+    RUN_TEST(test_semaphore_equal_priority_waiters_should_be_woken_in_fifo_order);
+    RUN_TEST(test_counting_semaphore_should_not_exceed_max_count);
+
+    // *********** QUEUE TESTS ***********
+
+    RUN_TEST(test_queue_should_preserve_fifo_order_after_buffer_wraparound);
+    RUN_TEST(test_queue_put_should_wake_only_highest_priority_reader);
+    RUN_TEST(test_queue_get_should_wake_only_highest_priority_writer);
+
+    // *********** MUTEX TESTS ***********
+
+    RUN_TEST(test_mutex_take_should_apply_priority_inheritance_and_block_waiter);
+    RUN_TEST(test_mutex_give_should_handoff_to_highest_priority_waiter_and_restore_owner_priority);
+    RUN_TEST(test_mutex_priority_inheritance_should_reorder_blocked_owner_wait_list);
+    RUN_TEST(test_mutex_should_restore_base_priority_only_after_last_mutex_is_released);
 
     return UNITY_END();
 }

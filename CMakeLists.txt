@@ -71,6 +71,10 @@ if(OS_TARGET_TESTS)
     target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         tests/target/target_test_runner.c
         tests/target/test_delay.c
+        tests/target/test_fpu.c
+        tests/target/test_stack_overflow.c
+        tests/target/test_tick_overflow.c
+        tests/target/stress_test.c
     )
 
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE

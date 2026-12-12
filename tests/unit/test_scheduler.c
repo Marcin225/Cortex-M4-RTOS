@@ -1,3 +1,9 @@
+
+// *********************************************************************
+// Tests verify highest-priority thread selection, round-robin scheduling
+// between equal-priority threads, and delayed thread wake-up timing
+// *********************************************************************
+
 #include "unity.h"
 #include "scheduler.h"
 #include "task.h"

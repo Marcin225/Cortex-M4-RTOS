@@ -10,22 +10,21 @@ typedef enum {
     TEST_RUNNING = 0,
     TEST_PASS,
     TEST_FAIL
-    
 } TestResult;
 
 static OSThread testTask;
 
 _Alignas(8) static uint32_t testStack[TEST_STACK_SIZE];
 
-volatile TestResult testResult = TEST_RUNNING;
+volatile TestResult delayTestResult = TEST_RUNNING;
 
 volatile uint32_t startTick = 0;
 volatile uint32_t endTick = 0;
 volatile uint32_t elapsedTicks = 0;
 
-// add testResult, startTick, endTick and elapsedTicks to the debugger watch window
+// add delayTestResult, startTick, endTick and elapsedTicks to the debugger watch window
 
-static void DelayTestTask(void)  {
+static void DelayTestTask(void) {
     startTick = OS_GetTickCount();
 
     OS_Delay(TEST_DELAY_TICKS);
@@ -34,26 +33,22 @@ static void DelayTestTask(void)  {
     elapsedTicks = endTick - startTick;
 
     if (elapsedTicks >= TEST_DELAY_TICKS) {
-        testResult = TEST_PASS;
+        delayTestResult = TEST_PASS;
     } else {
-        testResult = TEST_FAIL;
+        delayTestResult = TEST_FAIL;
     }
 
     OS_Port_Breakpoint();
 
-    for (;;) {
-    }
+    for (;;) {}
 }
 
-
-void OS_Test_Delay_Run(void) // add testResult, startTick, endTick and elapsedTicks to the debugger watch window
-{
+void OS_Test_Delay_Run(void) {
     OS_Init();
 
     OS_Thread_Create(&testTask, DelayTestTask, 1, testStack, sizeof(testStack));
 
     OS_Start();
 
-    for (;;) {
-    }
+    for (;;) {}
 }
