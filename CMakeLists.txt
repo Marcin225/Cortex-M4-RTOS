@@ -73,6 +73,7 @@ if(OS_TARGET_TESTS)
         tests/target/test_delay.c
         tests/target/test_fpu.c
         tests/target/test_stack_overflow.c
+        tests/target/stress_test.c
     )
 
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
