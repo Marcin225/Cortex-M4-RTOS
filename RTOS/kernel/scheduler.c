@@ -178,7 +178,7 @@ static void OS_IdleThread(void) {
 }
 
 // helper functions used only by host-side unit tests
-#ifdef OS_TEST
+#if defined(OS_TEST) || defined(OS_TARGET_TESTS)
 
 void OS_Test_SetTickCount(uint32_t tickCount) {
     OS_TickCtr = tickCount;

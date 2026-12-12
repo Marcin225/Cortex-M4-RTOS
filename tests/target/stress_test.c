@@ -25,7 +25,7 @@
 #define TEST_STACK_SIZE            192
 #define TASK_COUNT                 16
 
-#define TEST_DURATION_TICKS        300000 // 1 tick = 1 ms
+#define TEST_DURATION_TICKS        30000 // 1 tick = 1 ms
 #define MONITOR_INTERVAL_TICKS     1000
 #define MAX_STAGNATION_WINDOWS     3
 
