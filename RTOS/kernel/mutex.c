@@ -58,6 +58,7 @@ static void OS_ChangeThreadPriority(OSThread *threadControlBlock, uint8_t newPri
 void OS_Mutex_Take(OS_Mutex_t *mutex) {
     OS_ASSERT(mutex != NULL);
     OS_ASSERT(OS_Current != NULL);
+    OS_ASSERT(OS_Port_InterruptProgramStatusRegister() == 0);
 
     uint32_t criticalStatus = OS_Port_EnterCritical();
 
@@ -93,6 +94,7 @@ void OS_Mutex_Take(OS_Mutex_t *mutex) {
 OS_Status_t OS_Mutex_Give(OS_Mutex_t *mutex) {
     OS_ASSERT(mutex != NULL);
     OS_ASSERT(OS_Current != NULL);
+    OS_ASSERT(OS_Port_InterruptProgramStatusRegister() == 0);
 
     uint32_t criticalStatus = OS_Port_EnterCritical();
 

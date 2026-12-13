@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include "list.h"
+#include "semaphore.h"
 #include "task.h"
 
 typedef struct {
@@ -17,5 +18,6 @@ void OS_SemaphoreCount_Init(OS_Semaphore_t *semaphore, uint8_t maxCount);
 
 void OS_Semaphore_Take(OS_Semaphore_t *semaphore);
 void OS_Semaphore_Give(OS_Semaphore_t *semaphore);
+void OS_Semaphore_GiveFromISR(OS_Semaphore_t *semaphore);
 
 #endif

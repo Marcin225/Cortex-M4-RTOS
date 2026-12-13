@@ -90,3 +90,9 @@ void OS_Port_DisableInterrupts(void) {
 void OS_Port_Breakpoint(void) {
     __BKPT(0); // stop the debugger at this line
 }
+
+uint32_t OS_Port_InterruptProgramStatusRegister(void) {
+    uint32_t value = __get_IPSR(); // non zero if executing inside an interrupt
+
+    return value;
+}

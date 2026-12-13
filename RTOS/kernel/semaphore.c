@@ -10,7 +10,7 @@
 // common initialization helper used by both binary and counting semaphores
 static void OS_Semaphore_Init(OS_Semaphore_t *semaphore, uint8_t maxCount) {
     OS_ASSERT(semaphore != NULL);
-    OS_ASSERT(maxCount < 256);
+    OS_ASSERT(maxCount > 0);
 
     semaphore->count = maxCount;
     semaphore->maxCount = maxCount;
@@ -28,13 +28,14 @@ void OS_SemaphoreBin_Init(OS_Semaphore_t *semaphore) {
 // initializes a counting semaphore with the specified maximum count
 void OS_SemaphoreCount_Init(OS_Semaphore_t *semaphore, uint8_t maxCount) {
     OS_ASSERT(semaphore != NULL);
-    OS_ASSERT(maxCount < 256);
+    OS_ASSERT(maxCount > 0);
 
     OS_Semaphore_Init(semaphore, maxCount);
 }
 
 void OS_Semaphore_Take(OS_Semaphore_t *semaphore) {
     OS_ASSERT(semaphore != NULL);
+    OS_ASSERT(OS_Port_InterruptProgramStatusRegister() == 0);
 
     uint32_t criticalStatus = OS_Port_EnterCritical();
 
@@ -54,12 +55,7 @@ void OS_Semaphore_Take(OS_Semaphore_t *semaphore) {
     OS_Port_ExitCritical(criticalStatus);
 }
 
-void OS_Semaphore_Give(OS_Semaphore_t *semaphore) {
-    OS_ASSERT(semaphore != NULL);
-
-    uint32_t criticalStatus = OS_Port_EnterCritical();
-
-    // increment the semaphore count if no thread is waiting
+static void OS_Semaphore_GiveInternal(OS_Semaphore_t *semaphore) {
     if (semaphore->waitList.numberOfItems == 0) {
         if (semaphore->count < semaphore->maxCount) {
             semaphore->count++;
@@ -76,6 +72,26 @@ void OS_Semaphore_Give(OS_Semaphore_t *semaphore) {
             OS_Scheduler_RequestContextSwitch();
         }
     } 
+}
+
+void OS_Semaphore_Give(OS_Semaphore_t *semaphore) {
+    OS_ASSERT(semaphore != NULL);
+    OS_ASSERT(OS_Port_InterruptProgramStatusRegister() == 0);
+
+    uint32_t criticalStatus = OS_Port_EnterCritical();
+
+    OS_Semaphore_GiveInternal(semaphore);
+
+    OS_Port_ExitCritical(criticalStatus);
+}
+
+void OS_Semaphore_GiveFromISR(OS_Semaphore_t *semaphore) {
+    OS_ASSERT(semaphore != NULL);
+    OS_ASSERT(OS_Port_InterruptProgramStatusRegister() != 0);
+
+    uint32_t criticalStatus = OS_Port_EnterCritical();
+
+    OS_Semaphore_GiveInternal(semaphore);
 
     OS_Port_ExitCritical(criticalStatus);
 }
