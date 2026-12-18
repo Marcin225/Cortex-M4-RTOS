@@ -4,6 +4,7 @@
 #include "list.h"
 #include <stddef.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 // blocking queue with separate waitlists to suspend readers when empty and writers when full
 typedef struct {
@@ -23,6 +24,7 @@ typedef struct {
 void OS_Queue_Init(OS_Queue_t *queue, void *buffer, uint16_t maxItems, size_t itemSize);
 
 void OS_Queue_PutItem(OS_Queue_t *queue, void *putItemPtr);
+bool OS_Queue_PutItemFromISR(OS_Queue_t *queue, void *putItemPtr);
 void OS_Queue_GetItem(OS_Queue_t *queue, void *getItemPtr);
 
 #endif

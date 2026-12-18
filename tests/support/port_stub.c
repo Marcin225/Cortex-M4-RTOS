@@ -42,3 +42,7 @@ uint8_t OS_Port_CalculatePriorityIdx(uint32_t readyListBitMap) {
 
 void OS_Port_WaitForInterrupt(void) {
 }
+
+uint32_t OS_Port_InterruptProgramStatusRegister(void) {
+    return 0;
+}

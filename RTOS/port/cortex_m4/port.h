@@ -19,5 +19,6 @@ uint8_t OS_Port_CalculatePriorityIdx(uint32_t value);
 void OS_Port_WaitForInterrupt(void);
 void OS_Port_DisableInterrupts(void);
 void OS_Port_Breakpoint(void);
+uint32_t OS_Port_InterruptProgramStatusRegister(void);
 
 #endif
