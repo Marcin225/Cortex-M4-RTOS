@@ -47,7 +47,8 @@ void OS_Port_Init(void) {
     // only after higher-priority interrupts have completed
     *(volatile uint32_t *)0xE000ED20 |= (0xF0U << 16); // set PendSV priority = 15 (lowest)
 
-    // SysTick runs slightly above PendSV so it can request a context switch
+    // SysTick runs slightly above PendSV so if both exceptions are pending at the same time,
+    // tick processing runs first
     *(volatile uint32_t *)0xE000ED20 |= (0xE0U << 24); // set SysTick priority = 14
 }
 
