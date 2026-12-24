@@ -2,6 +2,34 @@
 
 The current Cortex-M4 port targets the STM32L476 and uses CMSIS interfaces, STM32L4 LL functions and GNU ARM assembly. Adapting it to another Cortex-M4 platform may require replacing target-specific headers and LL operations.
 
+## STM32CubeMX Configuration
+
+Configure the NVIC to use four preemption-priority bits:
+
+```c
+NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
+```
+
+This configuration must be applied before `OS_Init()`.
+
+SysTick and PendSV priorities are configured by the port during kernel initialization and should not be overwritten afterward.
+
+The RTOS provides its own assembly implementation of:
+
+```text
+PendSV_Handler
+```
+
+Disable generation of the PendSV interrupt handler in STM32CubeMX. The generated `stm32l4xx_it.c` file must not contain another `PendSV_Handler()` definition.
+
+## HAL Projects
+
+When integrating the RTOS into a HAL-based project, configure the HAL time base to use a hardware timer instead of SysTick.
+
+After changing the HAL time base, verify that SysTick is still configured. Some generated projects no longer initialize it when HAL uses another timer.
+
+If necessary, configure SysTick manually after the system clock setup and before `OS_Init()`, as described in [SysTick Integration](#systick-integration).
+
 ## Adding the RTOS
 
 Copy the complete `RTOS/` directory into the target project.
@@ -24,31 +52,19 @@ The port must be compiled for Cortex-M4 in Thumb mode with the STM32L476 FPU con
 
 Although FPU context is saved and restored only for threads that use floating-point operations, `portasm.s` contains VFP instructions unconditionally and must still be assembled with FPU support enabled.
 
-## STM32CubeMX Configuration
-
-Configure the NVIC to use four preemption-priority bits:
-
-```c
-NVIC_SetPriorityGrouping(NVIC_PRIORITYGROUP_4);
-```
-
-This configuration must be applied before `OS_Init()`.
-
-SysTick and PendSV priorities are configured by the port during kernel initialization and should not be overwritten afterward.
-
-The RTOS provides its own assembly implementation of:
-
-```text
-PendSV_Handler
-```
-
-Disable generation of the PendSV interrupt handler in STM32CubeMX. The generated `stm32l4xx_it.c` file must not contain another `PendSV_Handler()` definition.
-
 ## SysTick Integration
 
-SysTick is used as the RTOS time base. The current target configures a 1 ms tick.
+SysTick is used as the RTOS time base. A 1 ms tick period is recommended and used by the current target.
 
-`OS_Port_EnableTick()` enables the SysTick interrupt but does not configure its counter or reload value. SysTick timing must be configured before `OS_Start()`.
+`OS_Port_EnableTick()` enables the SysTick interrupt but does not configure its clock source, counter or reload value.
+
+If SysTick is not configured by the target project, initialize it after `SystemClock_Config()` and before `OS_Init()`:
+
+```c
+SysTick_Config(SystemCoreClock / 1000U);
+```
+
+`SysTick_Config()` also sets the SysTick interrupt priority. Calling it before `OS_Init()` allows the RTOS port to apply the required priority afterward.
 
 Add the required headers inside the user include section of `stm32l4xx_it.c`:
 
@@ -74,10 +90,6 @@ void SysTick_Handler(void)
   /* USER CODE END SysTick_IRQn 0 */
 }
 ```
-
-## HAL Projects
-
-When integrating the RTOS into a HAL-based project, configure the HAL time base to use a hardware timer instead of SysTick. SysTick must remain available for the RTOS tick and scheduler processing.
 
 ## Application Startup
 
