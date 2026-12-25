@@ -14,6 +14,10 @@ It covers:
 - mutexes, semaphores and queues,
 - assertions and stack monitoring.
 
+## Examples
+
+Example application files showing how to use threads, delays, mutexes, semaphores and queues are available in [examples/](../examples/README.md).
+
 ## Internals
 
 [Internal documentation](internals/architecture/system-architecture.md) describes how the RTOS is implemented.

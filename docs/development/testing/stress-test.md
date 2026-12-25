@@ -136,6 +136,26 @@ Any failed condition calls `StressFail()`, which disables interrupts, sets `TEST
 
 After the configured duration, the monitor performs final validation. If all checks pass, it sets `stressTestResult` to `TEST_PASS` and stops at a breakpoint.
 
+## Extended One-Hour Run
+
+An additional one-hour stress test was performed on the STM32L476 with a 1 ms system tick. For this run, `TEST_DURATION_TICKS` was set to `3,600,000`.
+
+The test completed with:
+
+- `TEST_PASS`,
+- no reported stress errors,
+- no duplicated or lost queue messages,
+- all worker threads making progress,
+- the counting semaphore reaching its configured limit of two,
+- repeated priority inheritance and restoration,
+- continued TIM6 interrupt and `FromISR` activity.
+
+The debugger state captured after completion is shown below:
+
+<p align="center">
+  <img src="../../images/stress-test-one-hour-full.png" alt="One-hour stress test result">
+</p>
+
 ## Running
 
 Select `OS_Test_Stress_Run()` in `tests/target/target_test_runner.c`.
