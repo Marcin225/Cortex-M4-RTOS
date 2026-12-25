@@ -4,7 +4,7 @@ The documentation is divided into three sections based on its intended purpose.
 
 ## User Guide
 
-[User documentation](user/overview.md) explains how to integrate and use the RTOS in an application.
+[User documentation](user/user-guide.md) explains how to integrate and use the RTOS in an application.
 
 It covers:
 
