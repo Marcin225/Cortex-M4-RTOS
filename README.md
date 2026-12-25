@@ -43,7 +43,7 @@ The [`examples/`](examples/README.md) directory provides a quick integration ref
 
 Complete documentation is available in the [`docs/`](docs/README.md) directory.
 
-- [User Guide](docs/user/overview.md): integration, configuration and API usage
+- [User Guide](docs/user/user-guide.md): integration, configuration and API usage
 - [Kernel Internals](docs/internals/architecture/system-architecture.md): kernel design and implementation
 - [Development and Testing](docs/README.md#development): building and verification
 - [Current Limitations](docs/internals/limitations.md): current implementation constraints
