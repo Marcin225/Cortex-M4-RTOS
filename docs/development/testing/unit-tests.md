@@ -94,6 +94,21 @@ Verbose mode displays the output produced by Unity, including individual test na
 
 CTest contains one test entry named `rtos`. This executable runs all registered Unity test cases.
 
+## Expected Result
+
+A successful test run ends with output similar to:
+
+```text
+29 Tests 0 Failures 0 Ignored
+OK
+
+1/1 Test #1: rtos ............................. Passed
+
+100% tests passed, 0 tests failed out of 1
+```
+
+Unity reports the result of individual test cases, while CTest reports the complete `rtos` executable as one test.
+
 ## Adding a Unit Test
 
 To add another test:
